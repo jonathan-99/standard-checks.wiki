@@ -6,6 +6,25 @@ The following are repeated and useful checks/cmds used. They should make their w
 > sudo crontab -e
 > sudo nano /etc/hostname     # this is the name of the device
 > sudo nano /etc/hosts        # links IP addresses and alias names
+> systemctl status|start|restart|stop <name>.service # if a system isn't functioning
+
+## Networking tests
+> ping -c 4 8.8.8.8
+> traceroute 8.8.8.8
+> uptime
+> ifconfig -a
+> route -n
+>> route add|del default gw home.router.gateway.address
+> sudo chmod +x <filename>.sh    # this changes a file to be executable
+
+## Processing and Ports
+> netstat -ltnup
+> ps -aux
+> sudo kill -9 <pid>
+> sudo nohup python3 <name> & # this puts it as a background task and removes it from user, so you can disconnect and continue 
+
+## Interfaces
+> cat /etc/network/interfaces -> auto eth0, iface eth0 inet dhcp
 
 ## Language.
 > nano /etc/default/locale
@@ -25,6 +44,7 @@ LANG=en_GB.UTF-8
           net.ipv6.conf.default.disable_ipv6=1
 ## UFW
 > sudo ufw allow 22 80 443
+> sudo ufw status
 > sudo nano /etc/default/ufw -> ipv6=No
 
 ## Users and Groups.
