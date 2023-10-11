@@ -11,13 +11,18 @@ The following are repeated and useful checks/cmds used. They should make their w
 ## Networking tests
 ### Own IP address sometimes fails so, set static and set up crontab to enforce it.
 > sudo ip addr 192.168.x.x <interface like eth0> <br>
-Within /etc/networking/interfaces
+Within /etc/networking/interfaces <br>
  iface eth0 inet static <br>
  address 192.168.x.x <br>
  netmask 255.255.255.0 <br>
  gateway 192.168.y.y <br>
 > sudo crontab -e <br>
   * 01 * * * * sudo ip addr 192.168.x.x <interface like eth0> 2>&1 <br>
+
+### Interface
+> sudo ifdown eth0 # if you can't ping, network appears to be down.<br> 
+> sudo ifup eth0 <br>
+
 ### Other command checks
 > ping -c 4 8.8.8.8 <br>
 > arp -a # sometimes this doesn't return anything, so it might be worth adding a crontab nmap scan <br>
