@@ -20,6 +20,8 @@ Within /etc/networking/interfaces
   * 01 * * * * sudo ip addr 192.168.x.x <interface like eth0> 2>&1 <br>
 ### Other command checks
 > ping -c 4 8.8.8.8 <br>
+> arp -a # sometimes this doesn't return anything, so it might be worth adding a crontab nmap scan <br>
+ 02 * * * * sudo nmap -sL 192.168.x.1-254 # no port, just host <br>
 > traceroute 8.8.8.8 <br>
 > uptime <br>
 > ifconfig -a <br>
@@ -32,9 +34,6 @@ Within /etc/networking/interfaces
 > ps -aux <br>
 > sudo kill -9 <pid> <br>
 > sudo nohup python3 <name> & # this puts it as a background task and removes it from user, so you can disconnect and continue  <br>
-
-## Interfaces
-> cat /etc/network/interfaces -> auto eth0, iface eth0 inet dhcp <br>
 
 ## Language.
 > nano /etc/default/locale <br>
