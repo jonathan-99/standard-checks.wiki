@@ -9,6 +9,16 @@ The following are repeated and useful checks/cmds used. They should make their w
 > systemctl status|start|restart|stop <name>.service # if a system isn't functioning
 
 ## Networking tests
+### Own IP address sometimes fails so, set static and set up crontab to enforce it.
+> sudo ip addr 192.168.x.x <interface like eth0>
+Within /etc/networking/interfaces
+ iface eth0 inet static
+ address 192.168.x.x
+ netmask 255.255.255.0
+ gateway 192.168.y.y
+> sudo crontab -e
+  * 01 * * * * sudo ip addr 192.168.x.x <interface like eth0> 2>&1
+### Other command checks
 > ping -c 4 8.8.8.8
 > traceroute 8.8.8.8
 > uptime
